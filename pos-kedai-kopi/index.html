@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedai Kopi - Point of Sale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Kedai Kopi</h1>
+            <p>Point of Sale System</p>
+        </div>
+        <div class="status">● Kasir Aktif</div>
+    </header>
+
+    <main class="container">
+
+        <!-- BAGIAN KIRI: DAFTAR MENU -->
+        <section class="menu-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Menu</h2>
+                    <p>Pilih menu yang dipesan pelanggan</p>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <h3>Ice Latte</h3>
+                    <p>Rp18.000</p>
+                    <button class="add-button" onclick="addToCart('Ice Latte', 18000)">
+                        + Tambah
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">🧊</div>
+                    <h3>Ice Americano</h3>
+                    <p>Rp15.000</p>
+                    <button class="add-button" onclick="addToCart('Ice Americano', 15000)">
+                        + Tambah
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">🥛</div>
+                    <h3>Cappuccino</h3>
+                    <p>Rp20.000</p>
+                    <button class="add-button" onclick="addToCart('Cappuccino', 20000)">
+                        + Tambah
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍫</div>
+                    <h3>Chocolate</h3>
+                    <p>Rp17.000</p>
+                    <button class="add-button" onclick="addToCart('Chocolate', 17000)">
+                        + Tambah
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍵</div>
+                    <h3>Matcha Latte</h3>
+                    <p>Rp22.000</p>
+                    <button class="add-button" onclick="addToCart('Matcha Latte', 22000)">
+                        + Tambah
+                    </button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍞</div>
+                    <h3>Roti Bakar</h3>
+                    <p>Rp12.000</p>
+                    <button class="add-button" onclick="addToCart('Roti Bakar', 12000)">
+                        + Tambah
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BAGIAN KANAN: KERANJANG -->
+        <section class="cart-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Keranjang Pesanan</h2>
+                    <p>Daftar pesanan pelanggan</p>
+                </div>
+                <button class="clear-button" onclick="clearCart()">
+                    Hapus Semua
+                </button>
+            </div>
+
+            <div id="cart-items" class="cart-items">
+                <div class="empty-cart">
+                    <span>🛒</span>
+                    <p>Belum ada pesanan</p>
+                </div>
+            </div>
+
+            <div class="payment-section">
+
+                <div class="total-row">
+                    <span>Total Belanja</span>
+                    <strong id="total">Rp0</strong>
+                </div>
+
+                <div class="payment-input">
+                    <label for="payment">Uang Pembayaran</label>
+                    <input
+                        type="number"
+                        id="payment"
+                        placeholder="Masukkan nominal pembayaran"
+                        min="0"
+                        oninput="calculateChange()"
+                    >
+                </div>
+
+                <div class="change-row">
+                    <span>Uang Kembalian</span>
+                    <strong id="change">Rp0</strong>
+                </div>
+
+                <p id="payment-message" class="payment-message"></p>
+
+                <button id="print-button" class="print-button" onclick="printReceipt()">
+                    🖨 Cetak Struk
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- AREA STRUK YANG AKAN DICETAK -->
+    <div id="receipt" class="receipt">
+        <h2>KEDAI KOPI</h2>
+        <p class="receipt-subtitle">Terima kasih telah berkunjung</p>
+        <hr>
+
+        <p id="receipt-date"></p>
+        <p id="receipt-number"></p>
+
+        <hr>
+        <div id="receipt-items"></div>
+        <hr>
+
+        <div class="receipt-row">
+            <span>Total</span>
+            <strong id="receipt-total"></strong>
+        </div>
+
+        <div class="receipt-row">
+            <span>Bayar</span>
+            <span id="receipt-payment"></span>
+        </div>
+
+        <div class="receipt-row">
+            <span>Kembalian</span>
+            <span id="receipt-change"></span>
+        </div>
+
+        <hr>
+        <p class="receipt-footer">Selamat menikmati pesanan Anda!</p>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
